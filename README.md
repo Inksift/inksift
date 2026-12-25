@@ -39,6 +39,10 @@ npx vercel deploy --prod
 
 If the variable is already configured in the dashboard, skip the env add command. The deployment URL can be used directly. Configure any custom domain separately.
 
+### Alternative: serve the website from the Worker
+
+[wrangler.json](wrangler.json) also lists the web folder as static assets, so the deploy command in step 1 publishes the website and the feed together on one Worker address. Requests to /api/live go to the Worker and every other path is served from the web folder. This setup needs no Vercel project and no INK_FEED_URL. [web/_headers](web/_headers) carries the same response headers as vercel.json, and [web/.assetsignore](web/.assetsignore) keeps the Vercel-only files out of the upload.
+
 ## 3. Acceptance checks
 
 1. Visit /api/live?status=1 on the Vercel URL. Confirm chainId 57073 and failed false. Check again after 15 seconds and confirm the block advances. During catch-up, missing should fall toward zero. Once synchronized, lag should be false.
