@@ -7,7 +7,7 @@
     {
       "binding": "DB",
       "database_name": "inksift-launches",
-      "database_id": "00000000-0000-4000-8000-000000000000",
+      "database_id": "e1771c0f-2ec4-4fd3-b1bd-6900f0367cca",
       "migrations_dir": "drizzle"
     }
   ],
