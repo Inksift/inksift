@@ -1,0 +1,15 @@
+{
+  "name": "inksift-feed",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "inksift-launches",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "triggers": {"crons": ["* * * * *"]}
+}

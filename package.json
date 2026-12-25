@@ -1,0 +1,13 @@
+{
+  "name": "inksift-website",
+  "private": true,
+  "scripts": {
+    "test": "node tests/tokens.mjs && node tests/indexer.mjs && node tests/routes.mjs",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "db:production": "wrangler d1 migrations apply DB --remote",
+    "deploy:feed": "wrangler deploy"
+  },
+  "engines": {"node": ">=22.13"},
+  "devDependencies": {"wrangler": "4.92.0"}
+}

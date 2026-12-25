@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101016">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://rpc-gel.inkonchain.com https://rpc-qnd.inkonchain.com https://explorer.inkonchain.com; img-src 'self' data:; font-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>InkSift · Ink launch explorer</title>
+<meta name="description" content="Explore token launches on Ink. Compare contracts that share a ticker, trace the original transactions and check how token supply has changed.">
+<link rel="icon" href="assets/sift.svg" type="image/svg+xml">
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/ink.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="lib/launches.js"></script>
+<script defer src="network.js"></script>
+<script defer src="feed.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#search">Skip to search</a>
+<header>
+ <div class="shell head">
+  <a class="brand" href="#home" aria-label="InkSift home"><img src="assets/sift.svg" alt=""><img src="assets/inksift.svg" alt="InkSift"></a>
+  <nav id="nav" aria-label="Main">
+   <a href="#home" aria-current="page">Explorer</a>
+   <a href="#watchlist">Watchlist <span class="number" id="saved-total">0</span></a>
+   <button data-act="guide">How it works</button>
+  </nav>
+  <button class="network" data-act="network" aria-haspopup="dialog"><span class="ink-sigil" aria-hidden="true"><i></i><i></i><i></i></span>Ink Mainnet<span data-icon="down"></span></button>
+  <button class="menu icon" aria-label="Menu" aria-expanded="false" aria-controls="nav" data-act="menu"><span data-icon="menu"></span></button>
+ </div>
+</header>
+<main>
+<section id="hero" aria-labelledby="heading">
+ <div class="visual" aria-hidden="true"><img class="ink-plate" fetchpriority="high" src="assets/ink.webp" width="2172" height="724" alt=""><canvas id="glass"></canvas></div>
+ <div class="shell hero-inner">
+  <div class="intro">
+   <div class="eyebrow"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Token discovery on Ink</div>
+   <h1 id="heading">Know what<br><span>launched.</span></h1>
+   <p>Discover new tokens on Ink. Compare matching tickers, trace each contract and see what changed.</p>
+   <div class="search-position" id="search-anchor"></div>
+  </div>
+ </div>
+ <button class="icon pause" type="button" data-act="pause" aria-label="Pause animation" title="Pause animation"><span data-icon="pause"></span></button>
+</section>
+<div id="searchbox">
+ <form id="search-form" role="search">
+  <span data-icon="search"></span>
+  <input id="search" aria-label="Token name, symbol or contract address" autocomplete="off" spellcheck="false" autocapitalize="off" inputmode="search" placeholder="Search name, ticker or contract address" maxlength="2048">
+  <button type="button" class="icon clear" aria-label="Clear search" hidden data-act="clear"><span data-icon="x"></span></button>
+  <button class="primary search-cta">Search</button>
+ </form>
+ <div id="search-help" class="try"><span>Try</span> <button type="button" data-act="case">INKU</button><button class="try-ins" data-act="ins">INS</button><span class="divider"></span><span data-icon="lock"></span>Search stays on this device</div>
+</div>
+<section class="shell directory" id="directory" aria-label="Token directory">
+ <div class="page-head"><div><div class="eyebrow" id="private" hidden>Saved on this device</div><h2 id="list-title" tabindex="-1">Launch explorer</h2>
+ <div class="index-line sub"><div id="feed"><span id="feed-status" role="status">Connecting</span><button data-act="network" id="tip">Checking Ink</button></div><span id="index-meta"></span></div></div>
+ <div class="tools">
+  <button class="secondary" id="compare" data-act="compare"><span data-icon="compare"></span>Compare</button>
+  <button class="secondary" id="more-filters" data-act="filters" aria-expanded="false" aria-controls="filter-row"><span data-icon="filters"></span>Filters</button>
+ </div></div>
+ <div id="watch-search"></div>
+ <div id="filter-row" hidden>
+   <label>Source <select id="protocol"><option value="">All sources</option><option>Hookit v3</option><option>Direct deployment</option><option>Factory deployment</option></select></label>
+   <label>Order <select id="order"><option value="new">Latest first</option><option value="old">Oldest first</option><option value="az">Name A to Z</option></select></label>
+   <label><input type="checkbox" id="repeated"> Shared tickers only</label>
+   <button class="plain" data-act="reset-filters">Reset filters</button>
+ </div>
+ <div class="quick" id="quick"></div>
+ <div class="selection" id="selection" hidden></div>
+ <div class="data" id="data"></div>
+ <div class="pager" id="pager"></div>
+ <button id="load-history" class="secondary" hidden>Load earlier launches</button>
+ <div class="index-foot"><span data-icon="database"></span><span id="coverage"></span><button data-act="network">Data sources</button></div>
+</section>
+<noscript>Enable JavaScript to explore Ink token launches.</noscript>
+</main>
+<footer><div class="shell foot"><a class="brand" href="#home" aria-label="InkSift home"><img src="assets/sift.svg" alt=""><img src="assets/inksift.svg" alt="InkSift"></a>
+ <span>Independent explorer for Ink</span><div><button data-act="privacy">Privacy</button><button data-act="network">Sources</button><button data-act="guide">How it works</button></div>
+</div></footer>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="d-header"><div id="d-label" class="eyebrow"></div><button class="icon" autofocus data-act="close" aria-label="Close"><span data-icon="x"></span></button></div><div id="d-body"></div></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
